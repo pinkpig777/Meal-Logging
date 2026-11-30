@@ -18,6 +18,9 @@ export const env = {
   authMode: (import.meta.env.VITE_AUTH_MODE === 'supabase' ? 'supabase' : 'dev') as
     'supabase' | 'dev',
   apiMock: import.meta.env.VITE_API_MOCK === 'true',
+  /** Seeded local dev user (supabase/seed.sql); used only in dev auth mode for storage uploads. */
+  devUserEmail: import.meta.env.VITE_DEV_USER_EMAIL || 'dev@example.com',
+  devUserPassword: import.meta.env.VITE_DEV_USER_PASSWORD || 'dev-password',
 };
 
 export const isDevAuth = env.authMode === 'dev';

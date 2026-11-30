@@ -98,7 +98,7 @@ declare
   "breakfast": [
     {"d": "oatmeal with banana and peanut butter", "i": [
       {"n": "Oatmeal", "k": "dish", "pr": "cooked", "q": 1, "u": "cup", "g": 234, "e": [166, 6, 28, 3.6]},
-      {"n": "Banana", "k": "dish", "pr": null, "q": 1, "u": "piece", "g": 118, "e": [105, 1.3, 27, 0.4]},
+      {"n": "Banana", "k": "dish", "pr": null, "q": 1, "u": "piece", "g": 118, "e": [105, 1.3, 24, 0.4]},
       {"n": "Peanut butter", "k": "addon", "pr": null, "q": 1, "u": "tbsp", "g": 16, "e": [94, 4, 3, 8],
        "a": {"t": "portion", "r": "The spoonful size is hard to judge", "qn": "How much peanut butter did you add?", "cur": "one_tbsp", "guess": "two_tbsp",
              "o": [{"id": "one_tbsp", "l": "1 tbsp"}, {"id": "two_tbsp", "l": "2 tbsp", "m": 2}]}}]},
@@ -112,7 +112,7 @@ declare
       {"n": "Greek yogurt parfait", "k": "dish", "pr": null, "q": 1, "u": "bowl", "g": 250, "e": [290, 20, 38, 6],
        "a": {"t": "ingredient", "r": "Granola amount is hard to see under the fruit", "qn": "How much granola was in it?", "cur": "some", "guess": "lots",
              "o": [{"id": "none", "l": "No granola", "dc": -20, "df": -3}, {"id": "some", "l": "A little"}, {"id": "lots", "l": "A lot", "dc": 20, "df": 4}]}},
-      {"n": "Blueberries", "k": "addon", "pr": null, "q": 0.5, "u": "cup", "g": 74, "e": [42, 0.5, 11, 0.2]},
+      {"n": "Blueberries", "k": "addon", "pr": null, "q": 0.5, "u": "cup", "g": 74, "e": [42, 0.5, 9.5, 0.2]},
       {"n": "Iced latte", "k": "dish", "pr": null, "q": 12, "u": "oz", "g": 355, "e": [130, 7, 11, 7]}]},
     {"d": "avocado toast with a fried egg, orange juice", "i": [
       {"n": "Avocado toast", "k": "dish", "pr": "toasted", "q": 1, "u": "slice", "g": 140, "e": [280, 8, 26, 17],
