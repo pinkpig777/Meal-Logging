@@ -1,4 +1,4 @@
-import { isDevAuth } from '@/lib/env';
+import { env, isDevAuth } from '@/lib/env';
 import { MEAL_PHOTOS_BUCKET, supabase } from '@/lib/supabase';
 import { uuid } from '@/lib/uuid';
 
@@ -59,16 +59,38 @@ export async function resizePhoto(file: Blob): Promise<Blob> {
 }
 
 /**
+ * Dev auth mode has no Google session, so storage RLS would reject the upload.
+ * Against a local Supabase stack, sign in as the seeded dev user with its
+ * local-only password (supabase/seed.sql) so photos really upload and the
+ * backend can analyze them. Returns false when that is not possible (MSW mock
+ * mode or no anon key), in which case the caller falls back to a fake path.
+ */
+async function ensureDevStorageSession(): Promise<boolean> {
+  if (env.apiMock || !env.supabaseAnonKey) return false;
+  const { data } = await supabase.auth.getSession();
+  if (data.session?.user.email === env.devUserEmail) return true;
+  const { error } = await supabase.auth.signInWithPassword({
+    email: env.devUserEmail,
+    password: env.devUserPassword,
+  });
+  if (error) {
+    console.warn('[dev] could not sign in to local Supabase; photo upload skipped:', error.message);
+    return false;
+  }
+  return true;
+}
+
+/**
  * Upload to the private `meal-photos` bucket at `{userId}/{uuid}.jpg` and
  * return the storage path for POST /meals/analyze.
  *
- * Dev auth mode has no Supabase session (storage RLS would reject the upload),
- * so the upload is skipped and a fake path in the dev user's folder is
- * returned. The backend in fixture mode / MSW mocks accept it.
+ * In dev auth mode the upload uses the seeded dev user's local session. If no
+ * local session is possible (MSW mocks), the upload is skipped and a fake path
+ * in the dev user's folder is returned; fixture mode and the mocks accept it.
  */
 export async function uploadMealPhoto(blob: Blob, userId: string): Promise<string> {
   const path = `${userId}/${uuid()}.jpg`;
-  if (isDevAuth) return path;
+  if (isDevAuth && !(await ensureDevStorageSession())) return path;
   const { error } = await supabase.storage
     .from(MEAL_PHOTOS_BUCKET)
     .upload(path, blob, { contentType: 'image/jpeg', upsert: false });

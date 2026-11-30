@@ -70,6 +70,7 @@ Set `VITE_API_MOCK=false` to use the real backend. With `AUTH_MODE=dev` (backend
 | `VITE_SUPABASE_ANON_KEY` | | Public anon key (safe in the browser) |
 | `VITE_AUTH_MODE` | `supabase` / `dev` | Must match the backend |
 | `VITE_API_MOCK` | `true` / `false` | `true` = MSW mocks, no backend needed |
+| `VITE_DEV_USER_EMAIL`, `VITE_DEV_USER_PASSWORD` | `dev@example.com` / `dev-password` (defaults) | Dev auth mode only: signs in to the **local** Supabase as the seeded dev user so photos upload to Storage |
 
 Never commit `.env` files. Add every new variable to the matching `.env.example` and to this table.
 
